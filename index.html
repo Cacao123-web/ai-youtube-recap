@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI YouTube Recap full-stack local app" />
+  <title>AI YouTube Recap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">▶</div><div><strong>AI YouTube</strong><span>Recap</span></div></div>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-page="home"><span>⌂</span>Trang chủ</button>
+        <button class="nav-item" data-page="history"><span>◷</span>Lịch sử</button>
+        <button class="nav-item" data-page="recaps"><span>▤</span>Recap của tôi</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span>Cài đặt</button>
+        <button class="nav-item" data-page="api"><span>⌘</span>API Docs</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="upgrade-card"><div class="upgrade-top"><strong>Nâng cấp Pro</strong><span>♛</span></div><p>Recap dài hơn, chất lượng cao hơn và nhiều tuỳ chọn hơn.</p><button id="upgradeBtn" class="primary full">Nâng cấp ngay</button></div>
+      <div class="profile"><div class="avatar">JD</div><div><strong>John Doe</strong><span>john@example.com</span></div></div>
+    </aside>
+
+    <main class="main">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <section id="page-home" class="page active">
+        <header class="hero"><h1>Tạo recap mới</h1><p>Dán liên kết YouTube và để AI xử lý phần còn lại.</p></header>
+        <section class="generator card-flat">
+          <div class="url-row"><div class="url-input-wrap"><span class="youtube-icon">▶</span><input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" /></div><button id="generateBtn" class="primary">Tạo recap</button></div>
+          <div class="options-row">
+            <label class="option-card">Ngôn ngữ đầu ra<select id="language"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label>
+            <div class="option-card"><span>Độ dài recap</span><div class="segment" id="lengthSegment"><button data-length="1">1 phút</button><button class="selected" data-length="3">3 phút</button><button data-length="5">5 phút</button><button data-length="10">10 phút</button></div></div>
+          </div>
+        </section>
+
+        <section class="progress-panel card" id="progressPanel">
+          <div class="step" data-step="0"><div class="step-icon">⇩</div><div class="step-body"><div><span>Đang tải</span><b class="pct">0%</b></div><div class="bar"><i></i></div></div></div>
+          <div class="step" data-step="1"><div class="step-icon">≋</div><div class="step-body"><div><span>Phân tích</span><b class="pct">0%</b></div><div class="bar"><i></i></div></div></div>
+          <div class="step" data-step="2"><div class="step-icon">▱</div><div class="step-body"><div><span>Viết kịch bản</span><b class="pct">0%</b></div><div class="bar"><i></i></div></div></div>
+          <div class="step" data-step="3"><div class="step-icon">◉</div><div class="step-body"><div><span>Tạo giọng đọc</span><b class="pct">0%</b></div><div class="bar"><i></i></div></div></div>
+          <div class="step" data-step="4"><div class="step-icon">▦</div><div class="step-body"><div><span>Dựng video</span><b class="pct">0%</b></div><div class="bar"><i></i></div></div></div>
+        </section>
+
+        <section class="result-grid">
+          <article class="result-card card"><div class="result-title"><span class="ready-dot">✓</span><h2 id="readyTitle">Bản recap mẫu</h2></div>
+            <div class="video-frame" id="videoFrame"><div class="video-placeholder"><div class="castle">AI RECAP</div><button class="play" id="previewPlay">▶</button></div></div>
+            <div class="actions"><button id="downloadVideo" class="primary">⇩ Tải video</button><button id="downloadSrt">▣ Tải phụ đề</button><button id="downloadTxt">▱ Tải transcript</button><button id="shareBtn">⌯ Chia sẻ</button></div>
+          </article>
+          <aside class="transcript-card card"><div class="transcript-head"><h2>Transcript</h2><button id="transcriptDownloadTop">⇩ Tải xuống</button></div><div id="transcriptList" class="transcript-list"></div><button id="showMore" class="show-more">Hiển thị thêm⌄</button></aside>
+        </section>
+      </section>
+
+      <section id="page-history" class="page"><header class="hero"><h1>Lịch sử</h1><p>Các tác vụ recap đã tạo trên trình duyệt này.</p></header><div id="historyList" class="list-grid"></div></section>
+      <section id="page-recaps" class="page"><header class="hero"><h1>Recap của tôi</h1><p>Xem lại những recap đã hoàn thành.</p></header><div id="recapList" class="list-grid"></div></section>
+      <section id="page-settings" class="page"><header class="hero"><h1>Cài đặt</h1><p>Tùy chỉnh trải nghiệm mặc định.</p></header><div class="settings-grid"><label class="card setting"><span>Ngôn ngữ mặc định</span><select id="defaultLanguage"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label><label class="card setting"><span>Độ dài mặc định</span><select id="defaultLength"><option value="1">1 phút</option><option value="3">3 phút</option><option value="5">5 phút</option><option value="10">10 phút</option></select></label><div class="card setting"><span>Trạng thái backend</span><b id="backendStatus">Đang kiểm tra…</b><small id="backendDetails"></small></div><button id="saveSettings" class="primary">Lưu cài đặt</button></div></section>
+      <section id="page-api" class="page"><header class="hero"><h1>API Docs</h1><p>API nội bộ của ứng dụng full-stack.</p></header><div class="card docs"><h3>POST /api/jobs</h3><pre><code>{
+  "url": "https://youtube.com/watch?v=...",
+  "language": "vi",
+  "length_minutes": 3
+}</code></pre><h3>GET /api/jobs/:id</h3><p>Trả về trạng thái xử lý, tiến độ, transcript và URL tệp đầu ra.</p><div class="notice">Backend FastAPI xử lý tải video, transcript, tóm tắt, giọng đọc và render bằng yt-dlp + FFmpeg. OpenAI là tùy chọn; khi không có API key hệ thống dùng tóm tắt trích xuất cục bộ.</div></div></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic==2.11.4
+yt-dlp>=2025.6.30
+edge-tts==7.0.2
+openai==1.82.0
+python-dotenv==1.1.0
